@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRANEA — Modèle 3D d'une vallée (noir & blanc)</title>
+<meta name="description" content="Descendez une vallée en 3D avec FRANEA : ruissellement, sécheresse, incendie, puis diagnostic, plan d'actions et résultats, expliqués au fil du parcours.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Cpath d='M16 5C16 5 8 14 8 20a8 8 0 0 0 16 0C24 14 16 5 16 5Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Vallée en 3D"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<div id="loader"><div><b>FRANEA</b><span>Génération de la vallée…</span></div></div>
+
+<header class="top">
+  <a class="brand" href="#"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M16 3C16 3 6 14 6 20a10 10 0 0 0 20 0C26 14 16 3 16 3Z" fill="currentColor"/><path d="M9.5 21c4-3.5 8 3 13-1" stroke="#000" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>FRANEA</a>
+  <div class="mode" role="group" aria-label="Mode">
+    <button id="bGuided" class="on">Parcours guidé</button>
+    <button id="bFree">Explorer librement</button>
+  </div>
+  <a class="cta" href="../proto2/#contact">Demander un diagnostic</a>
+</header>
+
+<aside class="card" id="card" aria-live="polite">
+  <p class="kicker" id="cKick"></p>
+  <h1 id="cTitle"></h1>
+  <p id="cBody"></p>
+  <div id="cExtra"></div>
+</aside>
+
+<nav class="rail" id="rail" aria-label="Étapes"></nav>
+<div class="hint" id="hint"><span></span>Faites défiler pour avancer dans la vallée</div>
+<div class="freebar" id="freebar">
+  <p>Déplacez-vous : <b>ZQSD / WASD / flèches</b>, <b>glisser</b> pour regarder, <b>Maj</b> pour accélérer.</p>
+  <div class="chips" id="chips"></div>
+  <div class="touch"><button id="tFwd" aria-label="Avancer">▲</button><button id="tBack" aria-label="Reculer">▼</button></div>
+</div>
+<div class="hud" id="hud"></div>
+<div class="note" id="note">Vallée fictive générée par ordinateur · données simulées, à titre d'illustration</div>
+
+<div id="spacer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

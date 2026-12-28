@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRANEA — Aménager le territoire face au ruissellement, à la sécheresse et au feu</title>
+<meta name="description" content="FRANEA analyse votre territoire et vous dit quoi aménager, où, dans quel ordre et pour quel rapport coût/efficacité : haies, noues, mares, sols, recharge de nappe. Puis nous vous accompagnons jusqu'aux résultats.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4d36'/%3E%3Cpath d='M16 5C16 5 8 14 8 20a8 8 0 0 0 16 0C24 14 16 5 16 5Z' fill='%23f6f1e4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <a class="logo" href="#top" aria-label="FRANEA — accueil">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 3C16 3 6 14 6 20a10 10 0 0 0 20 0C26 14 16 3 16 3Z" fill="currentColor"/><path d="M9.5 21c4-3.5 8 3 13-1" stroke="var(--cream)" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+    <span>FRANEA</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <a href="#methode">Méthode</a>
+    <a href="#leviers">Aménagements</a>
+    <a href="#collectivites">Collectivités</a>
+    <a href="#offre">Accompagnement</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-small" href="contact.html">Demander une démo</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+
+<!-- ======================= SCROLLYTELLING ======================= -->
+<main>
+<section class="story" id="story" aria-label="L'histoire d'un territoire">
+
+  <div class="stage" id="stage" data-step="0" data-mode="calm">
+    <svg id="scene" viewBox="-280 0 1080 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustration d'un bassin versant : collines cultivées, forêt, village et rivière, qui se transforme au fil de la lecture.">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/>
+        </linearGradient>
+        <radialGradient id="gRed"><stop offset="0" stop-color="#d4372a" stop-opacity=".8"/><stop offset="1" stop-color="#d4372a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gOrange"><stop offset="0" stop-color="#f08a24" stop-opacity=".8"/><stop offset="1" stop-color="#f08a24" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gYellow"><stop offset="0" stop-color="#f2cf3b" stop-opacity=".75"/><stop offset="1" stop-color="#f2cf3b" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gFire"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".75"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+      </defs>
+
+      <!-- ciel & sol étendus -->
+      <rect x="-800" y="-400" width="2400" height="1100" fill="url(#sky)"/>
+      <circle class="sun" cx="640" cy="110" r="38"/>
+      <g class="clouds"><ellipse cx="120" cy="90" rx="60" ry="16"/><ellipse cx="160" cy="80" rx="40" ry="14"/><ellipse cx="420" cy="140" rx="70" ry="15"/><ellipse cx="455" cy="130" rx="40" ry="13"/></g>
+
+      <!-- reliefs -->
+      <path class="hill-far" d="M-800 330 L0 330 C120 260 220 280 330 300 C450 320 560 220 800 280 L1600 280 L1600 600 L-800 600Z"/>
+      <path class="hill-left" d="M-800 405 L0 405 C100 330 250 330 385 412 L385 600 L-800 600Z"/>
+      <path class="hill-right" d="M420 420 C520 300 680 240 800 300 L1600 300 L1600 600 L420 600Z"/>
+      <path class="valley" d="M-800 480 C-200 470 200 455 400 478 C600 495 800 462 1600 472 L1600 590 L-800 590Z"/>
+
+      <!-- parcelles -->
+      <g id="fields">
+        <polygon class="f f1" points="10,440 120,392 200,402 90,462"/>
+        <polygon class="f f2" points="90,462 200,402 290,420 170,490"/>
+        <polygon class="f f3" points="170,490 290,420 370,450 260,520"/>
+        <polygon class="f f4" points="10,500 90,462 170,490 80,540"/>
+        <polygon class="f f5" points="80,540 170,490 260,520 150,570"/>
+        <polygon class="f f1" points="-120,470 10,440 10,500 -120,540"/>
+      </g>
+
+      <!-- forêt (JS) -->
+      <g id="forest"></g>
+
+      <!-- rivière -->
+      <path id="river" d="M425 340 C432 400 395 430 410 480 C425 530 380 560 395 590"/>
+      <path id="riverFlow" d="M425 340 C432 400 395 430 410 480 C425 530 380 560 395 590"/>
+
+      <!-- village -->
+      <g id="village">
+        <g transform="translate(455 492)"><rect class="wall" width="22" height="16"/><path class="roof" d="M-3 0 L11 -11 L25 0Z"/></g>
+        <g transform="translate(488 500)"><rect class="wall" width="18" height="14"/><path class="roof" d="M-3 0 L9 -10 L21 0Z"/></g>
+        <g transform="translate(518 488)"><rect class="wall" width="26" height="18"/><path class="roof" d="M-3 0 L13 -12 L29 0Z"/></g>
+        <g transform="translate(555 502)"><rect class="wall" width="18" height="13"/><path class="roof" d="M-3 0 L9 -9 L21 0Z"/></g>
+        <g transform="translate(582 494)"><rect class="wall" width="20" height="15"/><path class="roof" d="M-3 0 L10 -10 L23 0Z"/></g>
+        <rect class="wall" x="510" y="470" width="6" height="22"/><path class="roof" d="M508 470 L513 460 L518 470Z"/>
+      </g>
+
+      <!-- sous-sol & nappe -->
+      <rect x="-800" y="590" width="2400" height="200" fill="#6a4a34"/>
+      <path d="M-800 600 C-400 596 0 606 400 598 C800 592 1200 604 1600 598" stroke="#8a6648" stroke-width="2" fill="none" opacity=".7"/>
+      <path class="nappe" d="M-800 618 C-500 610 -200 626 100 618 C400 610 700 626 1000 618 C1200 612 1400 622 1600 618 L1600 640 L-800 640Z"/>
+      <text class="under-label" x="-250" y="634">Nappe phréatique</text>
+
+      <!-- voile sécheresse / vert résultat / assombri données -->
+      <rect id="l-dry" class="layer" data-show="2" x="-800" y="-400" width="2400" height="1100" fill="#d8a23c" style="mix-blend-mode:multiply"/>
+      <rect id="l-green" class="layer" data-show="10" x="-800" y="-400" width="2400" height="1100" fill="#7fcf63" style="mix-blend-mode:soft-light"/>
+      <rect id="l-dim" class="layer" data-show="5,6" x="-800" y="-400" width="2400" height="1100" fill="#0c241c"/>
+
+      <!-- 0 · état initial : points d'interrogation -->
+      <g class="layer" data-show="4">
+        <g class="qmark" transform="translate(130 400)"><circle r="14"/><text y="6" text-anchor="middle">?</text></g>
+        <g class="qmark" transform="translate(300 440)"><circle r="14"/><text y="6" text-anchor="middle">?</text></g>
+        <g class="qmark" transform="translate(470 395)"><circle r="14"/><text y="6" text-anchor="middle">?</text></g>
+        <g class="qmark" transform="translate(640 380)"><circle r="14"/><text y="6" text-anchor="middle">?</text></g>
+        <g class="qmark" transform="translate(240 560)"><circle r="14"/><text y="6" text-anchor="middle">?</text></g>
+      </g>
+
+      <!-- 1 · ruissellement -->
+      <g class="layer" data-show="1">
+        <g id="rain"></g>
+        <g class="gullies">
+          <path class="flow" d="M60 420 C130 440 210 470 310 500 S395 545 400 575"/>
+          <path class="flow" d="M150 400 C200 430 270 450 330 470 S398 500 405 520"/>
+          <path class="flow" d="M30 480 C100 500 180 520 260 545 S350 580 392 585"/>
+          <path class="flow" d="M240 410 C290 430 340 450 392 470"/>
+        </g>
+        <g class="tag" transform="translate(130 345)"><rect rx="11" width="190" height="24"/><text x="12" y="16">Ravines et sols emportés</text></g>
+        <g class="tag" transform="translate(470 545)"><rect rx="11" width="170" height="24"/><text x="12" y="16">Crues éclair en aval</text></g>
+      </g>
+
+      <!-- 2 · sécheresse -->
+      <g class="layer" data-show="2">
+        <g class="cracks" fill="none">
+          <path d="M40 440 l14 8 -6 12 16 6 -4 14"/><path d="M130 440 l12 -6 8 10 14 -2 6 12"/>
+          <path d="M220 450 l10 10 -8 10 12 8 -2 14"/><path d="M300 470 l10 -8 10 10 12 -4"/>
+          <path d="M110 520 l12 6 -4 12 14 4"/><path d="M60 500 l10 -6 6 10 12 -2"/>
+          <path d="M190 520 l8 8 -2 12 12 6"/><path d="M330 500 l-6 12 10 8 -2 14"/>
+        </g>
+        <g class="tag" transform="translate(300 300)"><rect rx="11" width="196" height="24"/><text x="12" y="16">Sols secs · rivière à l'étiage</text></g>
+        <g class="shimmer"><path d="M80 380 q10 -8 20 0 t20 0 t20 0"/><path d="M360 430 q10 -8 20 0 t20 0 t20 0"/></g>
+      </g>
+
+      <!-- 3 · incendie -->
+      <g class="layer" data-show="3">
+        <ellipse cx="620" cy="360" rx="260" ry="150" fill="url(#gFire)"/>
+        <g id="flames"></g>
+        <g id="smoke"></g>
+        <g class="tag" transform="translate(500 250)"><rect rx="11" width="184" height="24"/><text x="12" y="16">Forêt sèche · feu de pente</text></g>
+      </g>
+
+      <!-- 5–6 · données -->
+      <g class="layer" data-show="5,6">
+        <g class="contours" fill="none">
+          <path d="M-40 405 C100 335 250 335 385 412"/>
+          <path d="M-40 430 C100 365 250 365 385 435"/>
+          <path d="M-40 455 C100 395 250 395 385 458"/>
+          <path d="M440 400 C530 300 680 255 800 305"/>
+          <path d="M440 430 C540 330 690 290 800 335"/>
+          <path d="M440 460 C550 365 700 325 800 365"/>
+          <path d="M0 330 C120 262 220 282 330 302 C450 322 560 222 800 282"/>
+        </g>
+        <g id="datadots"></g>
+        <g class="chips">
+          <g class="chip" style="--i:0" transform="translate(60 245)"><line x1="35" y1="22" x2="62" y2="110"/><rect rx="11" width="70" height="22"/><text x="10" y="15">Relief</text></g>
+          <g class="chip" style="--i:1" transform="translate(20 540)"><line x1="26" y1="0" x2="80" y2="-34"/><rect rx="11" width="52" height="22"/><text x="10" y="15">Sols</text></g>
+          <g class="chip" style="--i:2" transform="translate(250 290)"><line x1="65" y1="22" x2="50" y2="115"/><rect rx="11" width="130" height="22"/><text x="10" y="15">Occupation du sol</text></g>
+          <g class="chip" style="--i:3" transform="translate(440 262)"><line x1="0" y1="11" x2="-16" y2="80"/><rect rx="11" width="86" height="22"/><text x="10" y="15">Hydrologie</text></g>
+          <g class="chip" style="--i:4" transform="translate(600 130)"><rect rx="11" width="62" height="22"/><text x="10" y="15">Climat</text></g>
+          <g class="chip" style="--i:5" transform="translate(640 340)"><line x1="40" y1="22" x2="-10" y2="56"/><rect rx="11" width="84" height="22"/><text x="10" y="15">Végétation</text></g>
+          <g class="chip" style="--i:6" transform="translate(500 548)"><line x1="35" y1="0" x2="0" y2="-34"/><rect rx="11" width="150" height="22"/><text x="10" y="15">Catastrophes passées</text></g>
+        </g>
+      </g>
+
+      <!-- 6 · diagnostic (carte de risque) -->
+      <g class="layer" data-show="6">
+        <ellipse cx="190" cy="465" rx="190" ry="95" fill="url(#gRed)"/>
+        <ellipse cx="620" cy="390" rx="170" ry="100" fill="url(#gOrange)"/>
+        <ellipse cx="330" cy="540" rx="150" ry="55" fill="url(#gYellow)"/>
+        <g class="risk" transform="translate(110 400)"><rect rx="11" width="150" height="24"/><text x="12" y="16">Ruissellement · élevé</text></g>
+        <g class="risk" transform="translate(560 330)"><rect rx="11" width="120" height="24"/><text x="12" y="16">Incendie · élevé</text></g>
+        <g class="risk" transform="translate(260 520)"><rect rx="11" width="144" height="24"/><text x="12" y="16">Sécheresse · moyen</text></g>
+      </g>
+
+      <!-- 7–10 · aménagements -->
+      <g class="layer" data-show="7,8,9,10" id="l-plan">
+        <!-- noues -->
+        <g class="am" style="--d:.1s" data-phase="1">
+          <path class="noue" d="M20 440 C120 405 230 415 345 452"/>
+          <path class="noue" d="M-40 505 C70 470 190 480 290 520"/>
+          <g class="badge" transform="translate(190 418)"><circle r="11"/><text class="b-p" y="4">1</text><text class="b-d" y="4">✓</text></g>
+        </g>
+        <!-- fossé -->
+        <g class="am" style="--d:.25s" data-phase="1">
+          <path class="fosse" d="M290 515 C335 530 372 548 398 572"/>
+          <g class="badge" transform="translate(340 540)"><circle r="11"/><text class="b-p" y="4">1</text><text class="b-d" y="4">✓</text></g>
+        </g>
+        <!-- haies -->
+        <g class="am" style="--d:.4s" data-phase="2" id="am-haies">
+          <path id="hedgeA" d="M30 462 C110 430 220 438 330 478" fill="none" stroke="none"/>
+          <path id="hedgeB" d="M0 530 C100 500 215 505 320 545" fill="none" stroke="none"/>
+          <g id="hedges"></g>
+          <g class="badge" transform="translate(110 446)"><circle r="11"/><text class="b-p" y="4">2</text><text class="b-d" y="4">✓</text></g>
+        </g>
+        <!-- mare -->
+        <g class="am" style="--d:.55s" data-phase="2">
+          <ellipse class="mare" cx="268" cy="556" rx="30" ry="11"/>
+          <g class="badge" transform="translate(268 535)"><circle r="11"/><text class="b-p" y="4">2</text><text class="b-d" y="4">✓</text></g>
+        </g>
+        <!-- restauration des sols -->
+        <g class="am" style="--d:.7s" data-phase="2">
+          <g id="soildots"></g>
+          <g class="badge" transform="translate(60 505)"><circle r="11"/><text class="b-p" y="4">2</text><text class="b-d" y="4">✓</text></g>
+        </g>
+        <!-- bassine -->
+        <g class="am" style="--d:.85s" data-phase="3">
+          <rect class="bassine" x="120" y="548" width="62" height="22" rx="8"/>
+          <path d="M126 556 q8 -5 16 0 t16 0 t16 0" stroke="#bfe6f2" stroke-width="1.5" fill="none"/>
+          <g class="badge" transform="translate(151 535)"><circle r="11"/><text class="b-p" y="4">3</text><text class="b-d" y="4">✓</text></g>
+        </g>
+        <!-- recharge nappe -->
+        <g class="am" style="--d:1s" data-phase="3">
+          <rect class="well" x="520" y="548" width="8" height="64"/>
+          <g class="recharge"><path d="M524 560 v40"/><path d="M505 590 l19 14 19 -14"/></g>
+          <path class="drops" d="M470 612 h110" />
+          <g class="badge" transform="translate(524 534)"><circle r="11"/><text class="b-p" y="4">3</text><text class="b-d" y="4">✓</text></g>
+        </g>
+        <!-- légende interne -->
+        <g class="tag t-plan" transform="translate(430 535)"><rect rx="11" width="0" height="0"/></g>
+      </g>
+
+      <!-- 9–10 · capteurs de suivi -->
+      <g class="layer" data-show="9,10" id="l-sensors">
+        <g class="sensor" transform="translate(330 470)"><circle r="5"/><circle class="ping" r="5"/></g>
+        <g class="sensor" transform="translate(405 505)"><circle r="5"/><circle class="ping" r="5"/></g>
+        <g class="sensor" transform="translate(600 430)"><circle r="5"/><circle class="ping" r="5"/></g>
+        <g class="sensor" transform="translate(150 480)"><circle r="5"/><circle class="ping" r="5"/></g>
+        <g class="tag" transform="translate(520 330)"><rect rx="11" width="160" height="24"/><text x="12" y="16">Capteurs & relevés</text></g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- cartes de l'histoire -->
+  <div class="steps" id="steps">
+
+    <article class="step hero-step" data-step="0" data-mode="calm" data-label="Accueil">
+      <div class="card hero-card">
+        <p class="eyebrow">Aide à la décision pour l'aménagement du territoire</p>
+        <h1>Chaque goutte compte.<br><em>Chaque haie aussi.</em></h1>
+        <p class="lead">FRANEA lit votre territoire — relief, sols, eau, climat, végétation — et vous dit <strong>quoi aménager, où, dans quel ordre</strong> et pour quel rapport coût/efficacité. Puis nous vous accompagnons jusqu'aux résultats.</p>
+        <div class="cta-row">
+          <a class="btn" href="contact.html">Demander une démonstration</a>
+          <a class="btn btn-ghost" href="#story-start" data-scroll>Découvrir l'histoire ↓</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="step" id="story-start" data-step="1" data-mode="water" data-label="Ruissellement">
+      <div class="card">
+        <p class="kicker"><span>01</span> Le risque · l'eau qui court</p>
+        <h2>Quand il pleut fort, tout part en aval.</h2>
+        <p>Sols nus, parcelles tassées, pentes sans obstacle : la pluie ne s'infiltre plus. Elle ruisselle, emporte la terre fertile et gonfle les crues en quelques heures.</p>
+        <p class="note">L'eau qui ruisselle aujourd'hui, c'est l'eau qui manquera cet été.</p>
+      </div>
+    </article>
+
+    <article class="step" data-step="2" data-mode="drought" data-label="Sécheresse">
+      <div class="card">
+        <p class="kicker"><span>02</span> Le risque · l'eau qui manque</p>
+        <h2>Puis l'été s'installe, et la nappe baisse.</h2>
+        <p>Étés plus longs, rivières à l'étiage, cultures et pâturages en tension. Les territoires qui n'ont pas retenu l'eau au printemps la cherchent en août.</p>
+      </div>
+    </article>
+
+    <article class="step" data-step="3" data-mode="fire" data-label="Incendie">
+      <div class="card">
+        <p class="kicker"><span>03</span> Le risque · le feu</p>
+        <h2>Une végétation assoiffée devient un combustible.</h2>
+        <p>Forêts sèches, interfaces habitat-forêt, absence de coupures vertes et de points d'eau : un départ de feu devient vite un sinistre majeur.</p>
+        <p class="note">Trois risques distincts, une cause commune : <strong>l'eau mal gérée dans le paysage.</strong></p>
+      </div>
+    </article>
+
+    <article class="step" data-step="4" data-mode="calm" data-label="Le constat">
+      <div class="card">
+        <p class="kicker"><span>04</span> Le constat</p>
+        <h2>On aménage encore trop souvent à l'intuition.</h2>
+        <p>Les données existent — mais elles sont dispersées, hétérogènes, jamais croisées. Où planter une haie ? Où creuser une noue ? Dans quel ordre, avec quel budget ? Chaque commune improvise, chaque chantier est isolé.</p>
+      </div>
+    </article>
+
+    <article class="step" data-step="5" data-mode="data" data-label="Les données">
+      <div class="card card-dark">
+        <p class="kicker"><span>05</span> Notre méthode · lire</p>
+        <h2>FRANEA croise sept couches de données.</h2>
+        <p>Open data publiques et données locales, assemblées et nettoyées dans un même modèle de territoire.</p>
+        <ul class="tags">
+          <li>Relief</li><li>Sols</li><li>Occupation du sol</li><li>Hydrologie</li><li>Climat</li><li>Végétation</li><li>Catastrophes passées</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="step" data-step="6" data-mode="data" data-label="Le diagnostic">
+      <div class="card card-dark">
+        <p class="kicker"><span>06</span> Notre méthode · diagnostiquer</p>
+        <h2>Les zones à risque, enfin cartographiées.</h2>
+        <p>Pour chaque risque — ruissellement et érosion, sécheresse, incendie — le modèle localise les secteurs qui comptent vraiment, et ceux où l'effort sera le mieux rentabilisé.</p>
+      </div>
+    </article>
+
+    <article class="step" data-step="7" data-mode="plan" data-label="La prescription">
+      <div class="card">
+        <p class="kicker"><span>07</span> Notre méthode · prescrire</p>
+        <h2>Puis il dit quoi aménager, et où.</h2>
+        <p>Pas seulement un diagnostic : une prescription, parcelle par parcelle.</p>
+        <ul class="legend">
+          <li><i class="d d-hedge"></i>Haies</li>
+          <li><i class="d d-noue"></i>Noues</li>
+          <li><i class="d d-fosse"></i>Fossés</li>
+          <li><i class="d d-mare"></i>Mares</li>
+          <li><i class="d d-soil"></i>Restauration des sols</li>
+          <li><i class="d d-bassine"></i>Bassines</li>
+          <li><i class="d d-well"></i>Recharge de nappe</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="step" data-step="8" data-mode="plan" data-label="La priorisation">
+      <div class="card">
+        <p class="kicker"><span>08</span> Notre méthode · prioriser</p>
+        <h2>Dans quel ordre ? Pour quel coût ?</h2>
+        <p>Le modèle classe les actions par rapport coût/efficacité et les phase dans le temps, pour que chaque euro public soit placé là où il protège le plus.</p>
+        <ol class="phases">
+          <li><b>Phase 1</b><span>Gains rapides : noues et fossés sur les axes de ruissellement</span></li>
+          <li><b>Phase 2</b><span>Structurer le paysage : haies, mares, sols vivants</span></li>
+          <li><b>Phase 3</b><span>Sécuriser la ressource : stockage et recharge de nappe</span></li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="step" data-step="9" data-mode="plan" data-label="L'accompagnement">
+      <div class="card">
+        <p class="kicker"><span>09</span> Au-delà de l'outil · accompagner</p>
+        <h2>Nous restons jusqu'à ce que ça marche.</h2>
+        <p>Cahiers des charges, consultation des entreprises, suivi de chantier, financements, capteurs et relevés : nous pilotons la mise en œuvre — <strong>sans exécuter les travaux</strong>, donc en toute indépendance.</p>
+      </div>
+    </article>
+
+    <article class="step" data-step="10" data-mode="result" data-label="Les résultats">
+      <div class="card">
+        <p class="kicker"><span>10</span> Le résultat · mesuré</p>
+        <h2>Un territoire qui retient l'eau, freine le feu.</h2>
+        <div class="stats">
+          <div><b data-count="35" data-prefix="−" data-suffix=" %">−35 %</b><span>de ruissellement de pointe</span></div>
+          <div><b data-count="2" data-prefix="×" data-suffix="">×2</b><span>d'infiltration sur sols restaurés</span></div>
+          <div><b data-count="40" data-prefix="−" data-suffix=" %">−40 %</b><span>de surface exposée au feu de pente</span></div>
+        </div>
+        <p class="fine">Ordres de grandeur d'une simulation illustrative sur un bassin-type. Les résultats réels dépendent de chaque territoire et sont mesurés après travaux.</p>
+        <a class="btn" href="contact.html">Voir ce que cela donnerait chez vous</a>
+      </div>
+    </article>
+
+  </div>
+
+  <nav class="dots" id="dots" aria-label="Progression de l'histoire"></nav>
+  <a class="scroll-hint" id="hint" href="#story-start" data-scroll aria-label="Faire défiler"><span></span></a>
+</section>
+
+<!-- ======================= MÉTHODE ======================= -->
+<section class="section" id="methode">
+  <div class="wrap">
+    <p class="eyebrow reveal">La méthode FRANEA</p>
+    <h2 class="reveal">Trois temps, une seule exigence : <em>des décisions qui se mesurent.</em></h2>
+    <div class="grid3">
+      <article class="panel reveal">
+        <span class="num">1</span>
+        <h3>Diagnostiquer</h3>
+        <p>Nous construisons le modèle de votre territoire à partir de données ouvertes et locales, puis nous cartographions les risques d'érosion, de sécheresse et d'incendie.</p>
+        <ul class="check"><li>Cartes de risque par bassin et par parcelle</li><li>Historique des événements pris en compte</li><li>Scénarios climatiques à horizon 2050</li></ul>
+      </article>
+      <article class="panel reveal">
+        <span class="num">2</span>
+        <h3>Prescrire</h3>
+        <p>Le modèle propose les aménagements adaptés, leur emplacement précis, leur ordre de réalisation et leur rapport coût/efficacité.</p>
+        <ul class="check"><li>Plan d'actions phasé et chiffré</li><li>Comparaison de scénarios budgétaires</li><li>Dossier lisible par les élus et les financeurs</li></ul>
+      </article>
+      <article class="panel reveal">
+        <span class="num">3</span>
+        <h3>Accompagner</h3>
+        <p>Nous vous aidons à passer du plan au terrain, puis nous mesurons ce que les travaux changent vraiment.</p>
+        <ul class="check"><li>Assistance à maîtrise d'ouvrage</li><li>Suivi de chantier et de réception</li><li>Indicateurs avant/après, rapport annuel</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= LEVIERS ======================= -->
+<section class="section section-sand" id="leviers">
+  <div class="wrap">
+    <p class="eyebrow reveal">Les leviers d'aménagement</p>
+    <h2 class="reveal">Sept solutions, <em>combinées au bon endroit.</em></h2>
+    <p class="sub reveal">Aucune solution n'est universelle. FRANEA choisit, pour chaque secteur, la combinaison qui réduit le mieux les trois risques.</p>
+    <div class="levers">
+      <article class="lever reveal"><h3>Haies</h3><p>Freinent le vent et l'eau, protègent les sols, créent de l'ombre et de la biodiversité.</p>
+        <dl><dt>Ruissellement</dt><dd data-v="2"></dd><dt>Sécheresse</dt><dd data-v="2"></dd><dt>Incendie</dt><dd data-v="1"></dd></dl></article>
+      <article class="lever reveal"><h3>Noues</h3><p>Fossés larges et peu profonds qui ralentissent l'eau, la stockent et l'infiltrent.</p>
+        <dl><dt>Ruissellement</dt><dd data-v="3"></dd><dt>Sécheresse</dt><dd data-v="2"></dd><dt>Incendie</dt><dd data-v="1"></dd></dl></article>
+      <article class="lever reveal"><h3>Fossés</h3><p>Conduisent l'eau excédentaire vers les zones d'infiltration ou les exutoires adaptés.</p>
+        <dl><dt>Ruissellement</dt><dd data-v="2"></dd><dt>Sécheresse</dt><dd data-v="1"></dd><dt>Incendie</dt><dd data-v="0"></dd></dl></article>
+      <article class="lever reveal"><h3>Mares</h3><p>Réserves d'eau de proximité : biodiversité, abreuvement, et point d'eau utile en cas de feu.</p>
+        <dl><dt>Ruissellement</dt><dd data-v="1"></dd><dt>Sécheresse</dt><dd data-v="2"></dd><dt>Incendie</dt><dd data-v="2"></dd></dl></article>
+      <article class="lever reveal"><h3>Restauration des sols</h3><p>Couverts, matière organique, moins de tassement : des sols qui absorbent et gardent l'eau.</p>
+        <dl><dt>Ruissellement</dt><dd data-v="3"></dd><dt>Sécheresse</dt><dd data-v="3"></dd><dt>Incendie</dt><dd data-v="1"></dd></dl></article>
+      <article class="lever reveal"><h3>Bassines</h3><p>Stockage dimensionné avec sobriété, étudié au cas par cas selon la ressource disponible.</p>
+        <dl><dt>Ruissellement</dt><dd data-v="1"></dd><dt>Sécheresse</dt><dd data-v="3"></dd><dt>Incendie</dt><dd data-v="2"></dd></dl></article>
+      <article class="lever reveal"><h3>Recharge de nappe</h3><p>Réinjecte l'eau excédentaire de l'hiver pour soutenir les débits d'étiage.</p>
+        <dl><dt>Ruissellement</dt><dd data-v="1"></dd><dt>Sécheresse</dt><dd data-v="3"></dd><dt>Incendie</dt><dd data-v="1"></dd></dl></article>
+    </div>
+    <p class="fine reveal">Évaluation qualitative indicative de l'effet moyen de chaque levier. L'efficacité réelle dépend du contexte local — c'est précisément ce que calcule FRANEA.</p>
+  </div>
+</section>
+
+<!-- ======================= COLLECTIVITÉS ======================= -->
+<section class="section" id="collectivites">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow reveal">Pour les collectivités</p>
+      <h2 class="reveal">Conçu pour ceux qui décident, <em>financent et rendent des comptes.</em></h2>
+      <p class="reveal">Communes, intercommunalités, syndicats de bassin, parcs naturels régionaux : FRANEA vous donne une base objective pour arbitrer, convaincre et mobiliser les financements.</p>
+      <ul class="check reveal">
+        <li>Des livrables pensés pour les conseils municipaux et les comités de pilotage</li>
+        <li>Un chiffrage clair et des scénarios comparables</li>
+        <li>Des éléments pour construire vos dossiers de demande d'aides</li>
+        <li>Une indépendance totale vis-à-vis des entreprises de travaux</li>
+      </ul>
+      <a class="btn reveal" href="contact.html">Parler de votre territoire</a>
+    </div>
+    <div class="quote reveal">
+      <div class="q-block"><span class="q-label">Avant</span><p>Des chantiers isolés, décidés au cas par cas, sans mesure de leur effet.</p></div>
+      <div class="q-block q-after"><span class="q-label">Avec FRANEA</span><p>Un plan global, hiérarchisé, financé et suivi par des indicateurs.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= OFFRE ======================= -->
+<section class="section section-dark" id="offre">
+  <div class="wrap">
+    <p class="eyebrow reveal">Offre &amp; accompagnement</p>
+    <h2 class="reveal">De la carte au chantier, <em>puis au résultat.</em></h2>
+    <div class="grid3">
+      <article class="panel panel-dark reveal">
+        <p class="tier">Étape 1</p>
+        <h3>Diagnostic territorial</h3>
+        <p>Cartographie des risques et identification des zones prioritaires.</p>
+        <ul class="check"><li>Modèle de territoire et cartes de risque</li><li>Synthèse pour les élus</li><li>Restitution en atelier</li></ul>
+        <p class="price">Sur devis</p>
+      </article>
+      <article class="panel panel-dark panel-feat reveal">
+        <p class="tier">Étape 2 · cœur de l'offre</p>
+        <h3>Plan d'aménagement priorisé</h3>
+        <p>Prescription chiffrée et phasée, prête à être financée.</p>
+        <ul class="check"><li>Aménagements localisés et dimensionnés</li><li>Coût/efficacité et scénarios budgétaires</li><li>Appui au montage des dossiers d'aide</li></ul>
+        <p class="price">Sur devis</p>
+      </article>
+      <article class="panel panel-dark reveal">
+        <p class="tier">Étape 3</p>
+        <h3>Accompagnement &amp; suivi</h3>
+        <p>De la consultation des entreprises à la mesure des résultats.</p>
+        <ul class="check"><li>Assistance à maîtrise d'ouvrage</li><li>Suivi de chantier et réceptions</li><li>Indicateurs avant/après et rapport annuel</li></ul>
+        <p class="price">Sur devis</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FAQ ======================= -->
+<section class="section" id="faq">
+  <div class="wrap narrow">
+    <p class="eyebrow reveal">Questions fréquentes</p>
+    <h2 class="reveal">Ce que l'on nous demande souvent.</h2>
+    <div class="faq reveal">
+      <details><summary>De quelles données avez-vous besoin ?</summary><p>Nous partons surtout de données ouvertes (relief, sols, occupation du sol, hydrologie, climat, végétation) et les complétons avec votre connaissance du terrain et l'historique des événements que votre territoire a subis.</p></details>
+      <details><summary>Réalisez-vous les travaux ?</summary><p>Non, et c'est volontaire. Nous vous aidons à définir, faire chiffrer, piloter et contrôler les chantiers, sans conflit d'intérêt avec les entreprises qui les exécutent.</p></details>
+      <details><summary>Comment mesurez-vous les résultats ?</summary><p>Nous définissons des indicateurs avant les travaux (infiltration, débits, humidité des sols, couverture végétale…) puis nous les suivons après, pour documenter ce qui fonctionne et ajuster le plan.</p></details>
+      <details><summary>Quelle taille de territoire peut-on analyser ?</summary><p>Du petit bassin versant communal à l'échelle d'une intercommunalité ou d'un syndicat de bassin. Nous cadrons le périmètre avec vous au démarrage.</p></details>
+      <details><summary>Et les financements ?</summary><p>Notre plan priorisé et chiffré est conçu pour faciliter vos demandes d'aides publiques. Nous vous aidons à structurer les dossiers.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CTA FINAL ======================= -->
+<section class="cta-final">
+  <div class="wrap">
+    <h2 class="reveal">Et si votre territoire retenait<br><em>chaque goutte ?</em></h2>
+    <p class="reveal">Parlons de vos enjeux. En 30 minutes, nous vous montrons ce que FRANEA peut lire de votre territoire.</p>
+    <a class="btn btn-light reveal" href="contact.html">Demander une démonstration</a>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot">
+    <div>
+      <a class="logo logo-light" href="#top"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M16 3C16 3 6 14 6 20a10 10 0 0 0 20 0C26 14 16 3 16 3Z" fill="currentColor"/></svg><span>FRANEA</span></a>
+      <p>Aide à la décision et accompagnement pour l'aménagement résilient des territoires.</p>
+    </div>
+    <div class="foot-links">
+      <a href="#methode">Méthode</a><a href="#leviers">Aménagements</a><a href="#offre">Accompagnement</a><a href="contact.html">Contact</a>
+    </div>
+  </div>
+  <p class="copy">© 2026 FRANEA — Tous droits réservés.</p>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

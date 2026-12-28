@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRANEA — Bureau d'études en aménagement résilient des territoires</title>
+<meta name="description" content="FRANEA modélise ruissellement, sécheresse et incendie à l'échelle du bassin, puis hiérarchise les aménagements selon leur efficacité par euro investi. Diagnostic, prescription, accompagnement et mesure.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b3c49'/%3E%3Cpath d='M6 22 L12 12 L17 18 L22 8 L26 22Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" fill="currentColor"/><path d="M6 22 L12 12 L17 18 L22 8 L26 22Z" fill="#fff"/></svg><b>FRANEA</b><span>Bureau d'études</span></a>
+    <nav id="nav">
+      <a href="#story">Démarche</a><a href="#donnees">Données</a><a href="#modele">Modèle</a><a href="#livrables">Livrables</a><a href="#accompagnement">Accompagnement</a><a href="#rigueur">Rigueur</a>
+      <a class="btn sm cta" href="#contact">Demander un diagnostic</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="wrap story-grid">
+    <div class="story-text" id="steps">
+
+      <article class="step" data-layer="relief" data-title="Relief · bassin-type">
+        <p class="tag mono">Pour les collectivités · Crues, sécheresse, incendie</p>
+        <h1>Chaque euro investi,<br>là où il <span>protège le plus</span> votre territoire.</h1>
+        <p class="lead">FRANEA vous dit quoi aménager, où et dans quel ordre pour réduire les risques de crues, de sécheresse et d'incendie. Puis nous vous accompagnons jusqu'aux résultats, sans exécuter les chantiers.</p>
+        <ul class="ticks"><li>Un plan d'actions clair, chiffré, priorisé</li><li>Des dossiers prêts pour vos élus et vos financeurs</li><li>Des résultats mesurés après travaux</li></ul>
+        <div class="actions"><a class="btn cta" href="#contact">Demander un diagnostic</a><a class="btn ghost" href="#s1" data-go>Voir comment ça marche ↓</a></div>
+      </article>
+
+      <article class="step" id="s1" data-layer="runoff" data-title="Indice de ruissellement">
+        <p class="k mono">Aléa A · Ruissellement &amp; érosion</p>
+        <h2>Moins de crues, moins de terres emportées.</h2>
+        <p>Nous repérons précisément où la pluie ruisselle au lieu de s'infiltrer, pour agir là où quelques aménagements suffisent à protéger routes, villages et parcelles.</p>
+        <details class="tech"><summary>Détail technique</summary><dl><dt>Variables clés</dt><dd>pente, longueur de pente, infiltrabilité, couvert, connectivité hydrologique</dd><dt>Sortie</dt><dd>indice de ruissellement et chemins d'écoulement prioritaires</dd></dl></details>
+      </article>
+
+      <article class="step" data-layer="drought" data-title="Indice de vulnérabilité hydrique">
+        <p class="k mono">Aléa B · Sécheresse</p>
+        <h2>Retenir l'eau en hiver, c'est en avoir en été.</h2>
+        <p>Les mêmes aménagements qui freinent le ruissellement rechargent les sols et la nappe. Nous identifions les secteurs les plus vulnérables et les meilleurs gisements de stockage.</p>
+        <details class="tech"><summary>Détail technique</summary><dl><dt>Variables clés</dt><dd>réserve utile des sols, évapotranspiration, exposition, stockage et recharge</dd><dt>Sortie</dt><dd>indice de vulnérabilité hydrique et gisements de stockage</dd></dl></details>
+      </article>
+
+      <article class="step" data-layer="fire" data-title="Indice de sensibilité au feu">
+        <p class="k mono">Aléa C · Incendie</p>
+        <h2>Des coupures utiles, pas des coupures partout.</h2>
+        <p>Nous localisons les secteurs où le feu se propagerait le plus vite, et les coupures vertes et points d'eau qui réduisent vraiment le risque.</p>
+        <details class="tech"><summary>Détail technique</summary><dl><dt>Variables clés</dt><dd>type et continuité de végétation, pente, exposition, interfaces habitat-forêt, points d'eau</dd><dt>Sortie</dt><dd>indice de sensibilité et localisation des coupures utiles</dd></dl></details>
+      </article>
+
+      <article class="step" data-layer="relief" data-title="Relief · courbes de niveau">
+        <p class="k mono">Données · Sept couches</p>
+        <h2>Une vision complète, sans que vous ayez à collecter les données.</h2>
+        <p>Nous assemblons pour vous données ouvertes et connaissance locale. Le détail est présenté plus bas.</p>
+        <ul class="chips"><li>Relief</li><li>Sols</li><li>Occupation du sol</li><li>Hydrologie</li><li>Climat</li><li>Végétation</li><li>Catastrophes passées</li></ul>
+      </article>
+
+      <article class="step" data-layer="composite" data-title="Risque composite (max. des trois aléas)">
+        <p class="k mono">Diagnostic</p>
+        <h2>Voir enfin où l'effort sera le mieux rentabilisé.</h2>
+        <p>Les trois risques sont combinés sur une seule carte : vous voyez les secteurs cumulant plusieurs menaces, et vous pouvez justifier chaque choix devant vos élus.</p>
+      </article>
+
+      <article class="step" data-layer="plan" data-phase="1" data-title="Plan d'actions · phase 1">
+        <p class="k mono">Prescription · Phase 1</p>
+        <h2>Des gains rapides, visibles dès les premières pluies.</h2>
+        <p>Noues et fossés placés sur les chemins d'écoulement les plus actifs : le meilleur rapport coût/efficacité pour démarrer.</p>
+      </article>
+
+      <article class="step" data-layer="plan" data-phase="2" data-title="Plan d'actions · phases 1-2">
+        <p class="k mono">Prescription · Phase 2</p>
+        <h2>Un paysage qui travaille pour vous.</h2>
+        <p>Haies sur les courbes de niveau, restauration des sols et coupures de combustible là où la sensibilité au feu est la plus forte.</p>
+      </article>
+
+      <article class="step" data-layer="plan" data-phase="3" data-title="Plan d'actions · phases 1-3">
+        <p class="k mono">Prescription · Phase 3</p>
+        <h2>Sécuriser l'eau pour les années à venir.</h2>
+        <p>Stockage dimensionné avec sobriété et recharge de nappe sur les sites où le gisement le justifie, une fois les actions précédentes engagées.</p>
+        <p><a class="lnk" href="#modele">Explorer l'arbitrage coût/efficacité ↓</a></p>
+      </article>
+
+      <article class="step" data-layer="after" data-title="Risque après travaux · simulation">
+        <p class="k mono">Suivi · Mesure des résultats</p>
+        <h2>Des résultats que vous pouvez montrer.</h2>
+        <p>Nous mesurons avant puis après les travaux : infiltration, débits, humidité des sols. Vous disposez de preuves concrètes pour vos habitants, vos financeurs et vos prochains projets.</p>
+        <p class="fine mono">Carte illustrative d'un scénario simulé.</p>
+        <div class="actions"><a class="btn" href="#contact">Demander un diagnostic</a></div>
+      </article>
+    </div>
+
+    <aside class="story-stage">
+      <figure class="mapbox" id="mapbox">
+        <div class="map-head mono"><span id="stepno">Étape 01 / 10</span><span id="coord">x — · y —</span></div>
+        <div class="map-title" id="mtitle">Relief · bassin-type</div>
+        <div class="canvas-wrap"><canvas id="map" width="760" height="520" aria-label="Carte simulée d'un bassin versant, pilotée par la lecture"></canvas><div class="readout mono" id="readout" hidden></div></div>
+        <div class="map-foot mono" id="mfoot"></div>
+      </figure>
+    </aside>
+  </div>
+</section>
+
+<div class="wrap metrics-wrap">
+  <div class="metrics">
+    <div><b>3</b><span>risques modélisés<br>ruissellement · sécheresse · incendie</span></div>
+    <div><b>7</b><span>couches de données<br>croisées dans un même modèle</span></div>
+    <div><b>7</b><span>familles d'aménagement<br>comparées sur coût/efficacité</span></div>
+    <div><b>1</b><span>plan d'actions priorisé<br>phasé, chiffré, suivi</span></div>
+  </div>
+</div>
+
+<!-- BENEFICES -->
+<section class="sec" id="benefices">
+  <div class="wrap">
+    <header class="sec-h"><p class="num mono">+</p><div><h2>Ce que FRANEA change pour votre collectivité.</h2><p>Un territoire mieux protégé, des décisions que l'on peut défendre, et des budgets qui produisent des résultats visibles.</p></div></header>
+    <div class="cols4 benefits">
+      <article class="doc"><b class="ic">01</b><h3>Décider avec confiance</h3><p>Un plan clair qui répond à « où, quoi, dans quel ordre » au lieu de chantiers décidés au cas par cas.</p></article>
+      <article class="doc"><b class="ic">02</b><h3>Financer mieux</h3><p>Chaque action est chiffrée et comparée, avec des dossiers solides pour mobiliser les aides publiques.</p></article>
+      <article class="doc"><b class="ic">03</b><h3>Réaliser sereinement</h3><p>Nous vous épaulons pour les cahiers des charges, la consultation et le suivi de chantier, en toute indépendance.</p></article>
+      <article class="doc"><b class="ic">04</b><h3>Prouver les résultats</h3><p>Des indicateurs avant/après pour montrer aux habitants et aux financeurs ce que les travaux ont changé.</p></article>
+    </div>
+    <div class="band"><p><b>Un seul interlocuteur</b>, de la première carte jusqu'au bilan des résultats.</p><a class="btn cta" href="#contact">Parlons de votre territoire</a></div>
+  </div>
+</section>
+
+<!-- DONNEES -->
+<section class="sec alt" id="donnees">
+  <div class="wrap">
+    <header class="sec-h"><p class="num mono">01</p><div><h2>Une vision complète de votre territoire, sans collecte fastidieuse.</h2><p>Nous partons de données ouvertes, que nous harmonisons, contrôlons et complétons par votre connaissance du terrain.</p></div></header>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Couche</th><th>Variables mobilisées</th><th>Usage dans le modèle</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">Relief</td><td>Altitude, pente, exposition, courbure, bassins d'alimentation</td><td>Cheminements de l'eau, énergie des écoulements, propagation du feu</td></tr>
+        <tr><td class="mono">Sols</td><td>Texture, profondeur, réserve utile, perméabilité</td><td>Infiltration, stockage de l'eau, érodibilité</td></tr>
+        <tr><td class="mono">Occupation du sol</td><td>Cultures, prairies, forêts, surfaces imperméabilisées, haies existantes</td><td>Coefficients de ruissellement, combustible, leviers d'aménagement</td></tr>
+        <tr><td class="mono">Hydrologie</td><td>Réseau hydrographique, fossés, zones humides, débits et niveaux</td><td>Connectivité, exutoires, sites de stockage et de recharge</td></tr>
+        <tr><td class="mono">Climat</td><td>Précipitations, intensités, température, évapotranspiration, tendances</td><td>Scénarios de pluie, bilan hydrique, conditions de feu</td></tr>
+        <tr><td class="mono">Végétation</td><td>Indices de végétation, structure, état hydrique du couvert</td><td>Sensibilité au feu, protection des sols</td></tr>
+        <tr><td class="mono">Catastrophes passées</td><td>Crues, coulées de boue, incendies, arrêtés de catastrophe</td><td>Calage et validation du modèle sur les événements réels</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note mono">Sources typiques : modèles numériques de terrain, référentiels pédologiques, cartographies d'occupation du sol, bases hydrographiques, réanalyses climatiques, imagerie satellite, bases d'événements. Le choix précis est arrêté avec vous au cadrage.</p>
+  </div>
+</section>
+
+<!-- MODELE -->
+<section class="sec" id="modele">
+  <div class="wrap">
+    <header class="sec-h"><p class="num mono">02</p><div><h2>Chaque euro placé là où il protège le plus.</h2><p>Faites bouger le curseur : selon votre budget, FRANEA vous montre les actions à lancer en premier et la réduction du risque obtenue.</p></div></header>
+    <div class="opt">
+      <div class="opt-ctrl">
+        <label for="budget" class="mono k">Enveloppe budgétaire (unités relatives)</label>
+        <div class="slider"><input type="range" id="budget" min="0" max="100" value="45" step="1"><output id="budgetV" class="mono">45</output></div>
+        <div class="kpis">
+          <div><span class="mono k">Réduction du risque cumulée</span><b id="gain">—</b></div>
+          <div><span class="mono k">Budget engagé</span><b id="spent">—</b></div>
+          <div><span class="mono k">Actions retenues</span><b id="nsel">—</b></div>
+        </div>
+        <ul class="ranking" id="ranking"></ul>
+      </div>
+      <figure class="chart"><svg id="curve" viewBox="0 0 520 380" role="img" aria-label="Courbe de réduction du risque cumulée en fonction du budget"></svg>
+        <figcaption class="mono">Courbe de rendement décroissant : les premières actions rapportent le plus. Exemple illustratif, valeurs relatives.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- LIVRABLES -->
+<section class="sec alt" id="livrables">
+  <div class="wrap">
+    <header class="sec-h"><p class="num mono">03</p><div><h2>Des livrables prêts pour le conseil municipal et les financeurs.</h2><p>Lisibles par les élus, exploitables par vos services, solides face aux financeurs.</p></div></header>
+    <div class="cols4">
+      <article class="doc"><div class="thumb t1"></div><h3>Atlas cartographique</h3><p>Cartes de risque par aléa, zones prioritaires, chemins de l'eau.</p></article>
+      <article class="doc"><div class="thumb t2"></div><h3>Note méthodologique</h3><p>Données, hypothèses, calage, incertitudes et limites du modèle.</p></article>
+      <article class="doc"><div class="thumb t3"></div><h3>Fiches d'actions</h3><p>Localisation, dimensionnement, coût, efficacité attendue, phasage.</p></article>
+      <article class="doc"><div class="thumb t4"></div><h3>Tableau de bord</h3><p>Indicateurs de suivi avant/après travaux et rapport annuel.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ACCOMPAGNEMENT -->
+<section class="sec" id="accompagnement">
+  <div class="wrap">
+    <header class="sec-h"><p class="num mono">04</p><div><h2>On vous accompagne jusqu'au résultat.</h2><p>Nous assistons votre maîtrise d'ouvrage sans exécuter les travaux : notre conseil reste indépendant des entreprises de chantier.</p></div></header>
+    <div class="gantt" role="img" aria-label="Calendrier indicatif d'un accompagnement sur 36 mois">
+      <div class="g-scale mono"><span>M0</span><span>M6</span><span>M12</span><span>M18</span><span>M24</span><span>M30</span><span>M36</span></div>
+      <div class="g-row"><label>Diagnostic</label><i style="--s:0;--e:3"></i></div>
+      <div class="g-row"><label>Plan d'actions priorisé</label><i style="--s:3;--e:6"></i></div>
+      <div class="g-row"><label>Assistance : cahiers des charges, consultation</label><i style="--s:6;--e:12"></i></div>
+      <div class="g-row"><label>Suivi de chantier et réception</label><i style="--s:9;--e:24"></i></div>
+      <div class="g-row"><label>Mesure des résultats et recalage</label><i class="m" style="--s:12;--e:36"></i></div>
+    </div>
+    <p class="note mono">Calendrier indicatif, adapté à la taille du territoire et aux modalités de financement.</p>
+  </div>
+</section>
+
+<!-- RIGUEUR -->
+<section class="sec dark" id="rigueur">
+  <div class="wrap">
+    <header class="sec-h"><p class="num mono">05</p><div><h2>Des recommandations sur lesquelles vous pouvez vous appuyer.</h2><p>Parce que vous devrez les défendre, nous sommes transparents sur nos méthodes et leurs limites.</p></div></header>
+    <div class="cols3 cells-dark">
+      <article class="cell"><h3>Incertitudes explicites</h3><p>Chaque estimation est accompagnée de sa plage de confiance. Nous distinguons ce qui est mesuré, modélisé et supposé.</p></article>
+      <article class="cell"><h3>Transparence des hypothèses</h3><p>Données, paramètres et choix de modélisation sont documentés et discutés avec vous, pas cachés dans une boîte noire.</p></article>
+      <article class="cell"><h3>Validation terrain</h3><p>Les prescriptions sont confrontées aux événements passés, à l'expertise locale et à des visites de terrain avant toute décision.</p></article>
+      <article class="cell"><h3>Reproductibilité</h3><p>Les calculs sont versionnés et rejouables : une mise à jour des données produit un diagnostic comparable.</p></article>
+      <article class="cell"><h3>Indépendance</h3><p>Nous n'exécutons pas les travaux. Aucun intérêt commercial dans le choix des aménagements ou des prestataires.</p></article>
+      <article class="cell"><h3>Mesure des résultats</h3><p>Des indicateurs définis avant les travaux permettent de vérifier l'effet réel et d'ajuster le plan.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="wrap contact">
+    <div>
+      <p class="num mono">06</p>
+      <h2>Recevez un premier diagnostic de votre territoire.</h2>
+      <p class="lead2">Décrivez-nous votre périmètre et vos enjeux. Nous revenons vers vous rapidement pour un échange de cadrage et une présentation de la démarche, sans engagement.</p>
+      <ul class="plain"><li>Collectivités, intercommunalités, syndicats de bassin, parcs naturels</li><li>Première discussion sans engagement</li></ul>
+    </div>
+    <form id="form" class="form">
+      <div class="r2"><label>Nom<input name="nom" required></label><label>Fonction<input name="fonction"></label></div>
+      <div class="r2"><label>Structure<input name="structure" required></label><label>Territoire<input name="territoire" placeholder="Département, bassin versant…"></label></div>
+      <label>Email professionnel<input type="email" name="email" required></label>
+      <fieldset><legend>Aléas concernés</legend>
+        <label class="chk"><input type="checkbox" name="al" value="Ruissellement et érosion"> Ruissellement &amp; érosion</label>
+        <label class="chk"><input type="checkbox" name="al" value="Sécheresse"> Sécheresse</label>
+        <label class="chk"><input type="checkbox" name="al" value="Incendie"> Incendie</label></fieldset>
+      <label>Contexte et besoin<textarea name="msg" rows="4"></textarea></label>
+      <button class="btn cta" type="submit">Demander mon diagnostic</button>
+      <p class="ok" id="ok" role="status">Votre messagerie va s'ouvrir avec la demande pré-remplie.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot"><a class="brand light" href="#"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" fill="currentColor"/><path d="M6 22 L12 12 L17 18 L22 8 L26 22Z" fill="#0b3c49"/></svg><b>FRANEA</b></a><p class="mono">Bureau d'études · Aide à la décision pour l'aménagement résilient des territoires</p><p class="mono">© 2026 FRANEA</p></div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

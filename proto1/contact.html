@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Demander une démonstration FRANEA</title>
+<meta name="description" content="Parlons de votre territoire : demandez une démonstration de FRANEA, l'outil d'aide à la décision pour l'aménagement résilient face au ruissellement, à la sécheresse et à l'incendie.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4d36'/%3E%3Cpath d='M16 5C16 5 8 14 8 20a8 8 0 0 0 16 0C24 14 16 5 16 5Z' fill='%23f6f1e4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header solid">
+  <a class="logo" href="index.html" aria-label="FRANEA — accueil">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 3C16 3 6 14 6 20a10 10 0 0 0 20 0C26 14 16 3 16 3Z" fill="currentColor"/><path d="M9.5 21c4-3.5 8 3 13-1" stroke="var(--cream)" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+    <span>FRANEA</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <a href="index.html#methode">Méthode</a>
+    <a href="index.html#leviers">Aménagements</a>
+    <a href="index.html#collectivites">Collectivités</a>
+    <a href="index.html#offre">Accompagnement</a>
+    <a href="index.html#faq">FAQ</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main class="contact-page">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="eyebrow">Parlons de votre territoire</p>
+      <h1 style="font-size:clamp(2rem,4vw,3rem);margin-bottom:20px">Voyons ce que FRANEA peut lire de <em>chez vous.</em></h1>
+      <p>En 30 minutes, nous présentons la démarche, un exemple de diagnostic et la façon dont nous accompagnons les collectivités jusqu'aux résultats.</p>
+      <ul class="check">
+        <li>Réponse sous quelques jours ouvrés</li>
+        <li>Sans engagement</li>
+        <li>Adapté à une commune, une intercommunalité ou un syndicat de bassin</li>
+      </ul>
+    </div>
+
+    <form class="form" id="contact-form">
+      <div class="row2">
+        <label>Nom et prénom<input name="nom" required autocomplete="name"></label>
+        <label>Fonction<input name="fonction" autocomplete="organization-title" placeholder="Élu·e, DGS, technicien·ne…"></label>
+      </div>
+      <div class="row2">
+        <label>Collectivité / structure<input name="collectivite" required></label>
+        <label>Territoire (département, bassin…)<input name="territoire"></label>
+      </div>
+      <label>Email professionnel<input type="email" name="email" required autocomplete="email"></label>
+      <fieldset>
+        <legend>Vos principaux enjeux</legend>
+        <label class="chk"><input type="checkbox" name="enjeu" value="Ruissellement et érosion"> Ruissellement et érosion</label>
+        <label class="chk"><input type="checkbox" name="enjeu" value="Sécheresse"> Sécheresse</label>
+        <label class="chk"><input type="checkbox" name="enjeu" value="Incendie"> Incendie</label>
+      </fieldset>
+      <label>Un mot sur votre projet<textarea name="message" rows="4"></textarea></label>
+      <button class="btn" type="submit">Envoyer ma demande</button>
+      <p class="form-msg" id="form-msg" role="status">Votre messagerie va s'ouvrir avec votre demande pré-remplie. Il vous suffit de l'envoyer.</p>
+    </form>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot">
+    <div>
+      <a class="logo logo-light" href="index.html"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M16 3C16 3 6 14 6 20a10 10 0 0 0 20 0C26 14 16 3 16 3Z" fill="currentColor"/></svg><span>FRANEA</span></a>
+      <p>Aide à la décision et accompagnement pour l'aménagement résilient des territoires.</p>
+    </div>
+    <div class="foot-links"><a href="index.html#methode">Méthode</a><a href="index.html#leviers">Aménagements</a><a href="index.html#offre">Accompagnement</a></div>
+  </div>
+  <p class="copy">© 2026 FRANEA — Tous droits réservés.</p>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

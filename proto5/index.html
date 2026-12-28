@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRANEA — Analyse 3D d'une parcelle</title>
+<meta name="description" content="Faites tourner une parcelle vallonnée en 3D, zoomez sur ses points sensibles et découvrez comment FRANEA analyse le ruissellement, la sécheresse et l'incendie, puis prescrit les aménagements.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4d36'/%3E%3Cpath d='M16 5C16 5 8 14 8 20a8 8 0 0 0 16 0C24 14 16 5 16 5Z' fill='%23f6f1e4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Parcelle de terrain en 3D"></canvas>
+<div id="pins" aria-hidden="true"></div>
+
+<div id="loader"><div><b>FRANEA</b><span>Génération de la parcelle…</span></div></div>
+
+<header class="top">
+  <a class="brand" href="#"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M16 3C16 3 6 14 6 20a10 10 0 0 0 20 0C26 14 16 3 16 3Z" fill="currentColor"/><path d="M9.5 21c4-3.5 8 3 13-1" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>FRANEA</a>
+  <div class="mode" role="group" aria-label="Mode">
+    <button id="bGuided" class="on">Parcours guidé</button>
+    <button id="bFree">Manipuler la parcelle</button>
+  </div>
+  <a class="cta" href="../proto2/#contact">Demander un diagnostic</a>
+</header>
+
+<aside class="card" id="card" aria-live="polite">
+  <p class="kicker" id="cKick"></p>
+  <h1 id="cTitle"></h1>
+  <p id="cBody"></p>
+  <div id="cExtra"></div>
+</aside>
+
+<nav class="rail" id="rail" aria-label="Étapes"></nav>
+<div class="hint" id="hint"><span></span>Faites défiler : la parcelle tourne et se rapproche</div>
+<div class="freebar" id="freebar">
+  <p><b>Glisser</b> pour faire tourner · <b>molette</b> pour zoomer</p>
+  <div class="chips" id="chips"></div>
+</div>
+<div class="note">Parcelle fictive générée par ordinateur · 300 m × 300 m · données simulées, à titre d'illustration</div>
+
+<div id="spacer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
